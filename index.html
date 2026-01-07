@@ -1,0 +1,47 @@
+<html>
+<head>
+<title> menghitung harga buku dengan diskon</title>
+</head>
+<body>
+<script>
+
+let jumlahPembeli = 2
+let hargaBuku = 5000
+let pendapatan = 0;
+let pembeliDiskonKecil = 0;
+let pembeliDiskonBesar= 0;
+
+for(let a = 1; a <= jumlahPembeli; a++){
+let jumlah_buku= parseFloat(prompt(`pembeli ke-${a}: masukan jumlah buku`))
+let totalHarga= 0;
+
+
+if(jumlahPembeli <= 100){
+totalHarga = jumlah_buku * hargaBuku
+}
+else if((jumlahPembeli > 100) && (jumlahPembeli <= 200)){
+let hargaPertama = 100 * hargaBuku * 0.05
+let hargaKedua= (jumlah_buku - 100) * hargaBuku * 0.15
+totalHarga = hargaPertama + hargaKedua
+pembeliDiskonKecil++;
+}
+else {
+let hargaPertama = 100 * hargaBuku * 0.07
+let hargaKedua = hargaBuku * 0.15
+let hargaKetiga = (jumlah_buku - 200)
+totalHarga = hargaPertama + hargaKedua + hargaKetiga
+pembeliDiskonBesar++;
+}
+pendapatan += totalHarga
+console.log(`pembeli ke-${a} jumlah ${jumlah_buku} harga ${totalHarga}`)
+}
+
+let rataRata = pendapatan / jumlahPembeli
+
+console.log("total pendapatan :" + pendapatan )
+console.log("Rata-rata :" + rataRata )
+console.log("pembeli diskon kecil :" + pembeliDiskonKecil)
+console.log("pembeli diskon besar :" + pembeliDiskonBesar)
+</script>
+</body>
+</html>
